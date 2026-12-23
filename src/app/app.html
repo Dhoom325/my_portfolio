@@ -1,0 +1,201 @@
+<header class="top" [class.open]="menu()">
+  <button type="button" class="brand mono" (click)="go('home')">&lt;DK /&gt;</button>
+  <button type="button" class="burger mono" (click)="menu.set(!menu())" [attr.aria-expanded]="menu()">{{ menu() ? 'Close' : 'Menu' }}</button>
+  <nav aria-label="Main">
+    @for (n of nav; track n.id) { <button type="button" [attr.aria-current]="current(n.id)" (click)="go(n.id)">{{ n.label }}</button> }
+  </nav>
+  <button type="button" class="btn ghost talk" (click)="go('contact')">Let's talk</button>
+  <span class="progress" [style.scale]="progress() + ' 1'" aria-hidden="true"></span>
+</header>
+
+<main>
+  <app-home (go)="go($event)" />
+
+  <div class="journey" id="journey" appFlight #flight="flight" (chapter)="chapter.set($event)">
+    <div class="stage">
+      <canvas aria-hidden="true"></canvas>
+
+      <section class="sc" data-scene><div class="in row" data-no="01">
+        <div class="col">
+          <p class="tag">// 01. about_me</p>
+          <h2 class="big head">A student<br /><em>who ships.</em></h2>
+          <p class="mut">Computer Science and Engineering undergraduate with hands-on experience in full-stack web development, through an internship and independent projects.</p>
+          <p class="mut">I enjoy building scalable, responsive and user-focused web applications, and I keep learning as I go.</p>
+          <ul class="tiles">
+            <li><b>{{ projects.length }}</b>projects built</li>
+            <li><b>{{ certifications.length }}</b>certifications</li>
+            <li><b>2027</b>graduating</li>
+          </ul>
+          <a class="btn ghost" [href]="profile.resume" download="Dhoom_Kumar_Resume.pdf">Download resume ↓</a>
+        </div>
+        <figure class="col win glow">
+          <div class="bar mono">● ● ● &nbsp; developer.ts</div>
+          <pre class="code"><b>const</b> developer = &#123;
+  name: <i>'Dhoom Kumar'</i>,
+  role: <i>'Full-Stack Web Developer'</i>,
+  location: <i>'Bengaluru, Karnataka'</i>,
+  study: <i>'B.Tech CSE, Alliance University'</i>,
+  intern: <i>'Native Creativ'</i>,
+  graduates: <b>2027</b>
+&#125;;</pre>
+        </figure>
+      </div></section>
+
+      <section class="sc" data-scene><div class="in" data-no="02">
+        <p class="tag">// 02. tech_stack</p>
+        <h2 class="big head">Tools <em>I build with.</em></h2>
+        <div class="stack-grid">
+          @for (g of stack; track g.group; let i = $index) {
+            <article class="card pad glow">
+              <h3><span class="mono">0{{ i + 1 }}</span>{{ g.group }}</h3>
+              <ul>@for (t of g.items; track t) { <li class="chip">{{ t }}</li> }</ul>
+            </article>
+          }
+        </div>
+      </div></section>
+
+      <section class="sc" data-scene><div class="in" data-no="03">
+        <p class="tag">// 03. experience</p>
+        <h2 class="big head">Where <em>I work.</em></h2>
+        <div class="row start">
+          <div class="col">
+            <p class="pill mono"><i></i> Nov 2026 to present · hybrid</p>
+            <h3 class="role">Web Development Intern</h3>
+            <p class="company">Native Creativ</p>
+            <p class="mut">Developing company and client websites and web applications, on both frontend and backend.</p>
+            <ul>@for (t of ['HTML','CSS','JavaScript','React.js','Node.js','Express.js','MongoDB','MySQL','WordPress']; track t) { <li class="chip">{{ t }}</li> }</ul>
+            <p class="small mono">client work</p>
+            <p class="actions">
+              <button type="button" class="btn ghost" (click)="go('nalapad')">Nalapad Academy →</button>
+              <button type="button" class="btn ghost" (click)="go('ptst')">Todarmal Smarak Trust →</button>
+            </p>
+          </div>
+          <ol class="col steps">
+            <li class="card glow"><b>01</b><span>Contribute to company and client websites and improve web-based applications.</span></li>
+            <li class="card glow"><b>02</b><span>Build responsive, functional interfaces using frontend and backend concepts.</span></li>
+            <li class="card glow"><b>03</b><span>Collaborate on development tasks in an industry workflow.</span></li>
+          </ol>
+        </div>
+      </div></section>
+
+      @for (p of projects; track p.id; let i = $index; let odd = $odd) {
+        <section class="sc" data-scene><article class="in row" [class.flip]="odd" [attr.data-no]="number(i + 4)">
+          <div class="col">
+            <p class="tag">// {{ number(i + 4) }}. {{ p.id }}</p>
+            <p class="badge mono" [class.client]="p.kind === 'client_work'">{{ p.kind === 'client_work' ? 'Internship client work' : 'Personal project' }}</p>
+            <h2 class="big small head">{{ p.name }}<i>.</i></h2>
+            <p class="mut">{{ p.brief }}</p>
+            <ul class="features">@for (h of p.highlights; track h) { <li>{{ h }}</li> }</ul>
+            @if (p.stack.length) { <ul aria-label="Tech stack">@for (t of p.stack; track t) { <li class="chip">{{ t }}</li> }</ul> }
+            <p class="links">@for (l of p.links; track l.url) { <a class="btn" [class.ghost]="!$first" [href]="l.url" target="_blank" rel="noopener">{{ l.label }} ↗</a> }</p>
+          </div>
+          <figure class="col wide win glow">
+            <div class="bar mono">● ● ● &nbsp; {{ p.id }}</div>
+            <div class="view">
+              @if (p.video) {
+                <video [src]="p.video" [poster]="p.image" autoplay loop playsinline [muted]="true" aria-label="Fish tracking output video"></video>
+              } @else {
+                <img class="shot" [class.whole]="p.id === 'verinews'" [src]="p.image" [alt]="p.name + ' screenshot'" />
+              }
+            </div>
+          </figure>
+        </article></section>
+      }
+
+      <section class="sc" data-scene><div class="in" data-no="10">
+        <p class="tag">// 10. education</p>
+        <h2 class="big head">Always <em>learning.</em></h2>
+        <article class="card pad glow edu">
+          <div>
+            <p class="mono">Expected July 2027</p>
+            <h3 class="role">B.Tech, Computer Science and Engineering</h3>
+            <p class="company">Alliance University, Bengaluru</p>
+          </div>
+          <p class="score"><b>7.9</b><span class="mono">CGPA / 10 · semester 6</span></p>
+        </article>
+        <p class="small mono">coursework</p>
+        <ul aria-label="Coursework">@for (c of coursework; track c) { <li class="chip">{{ c }}</li> }</ul>
+      </div></section>
+
+      <section class="sc" data-scene><div class="in" data-no="11">
+        <p class="tag">// 11. certifications</p>
+        <h2 class="big head">Verified <em>skills.</em></h2>
+        <ul class="certs">
+          @for (c of certifications; track c.name) {
+            <li class="card glow cert">
+              @if (c.image) {
+                <button type="button" class="paper" (click)="view(c)" [attr.aria-label]="'View certificate: ' + c.name">
+                  <img [src]="c.image" [alt]="c.name + ' certificate, issued to Dhoom Kumar'" />
+                  <span class="mono">View full certificate ⤢</span>
+                </button>
+              } @else {
+                <div class="seal" aria-hidden="true"><b>{{ c.short }}</b><span class="mono">{{ c.by }}</span></div>
+              }
+              <div class="meta">
+                <h3>{{ c.name }}</h3>
+                <p class="mono">{{ c.by }} · {{ c.date }}</p>
+                @if (c.note) { <p class="note">{{ c.note }}</p> }
+                @if (c.verify) { <p><a class="note" [href]="c.verify" target="_blank" rel="noopener">Verify certificate ↗</a></p> }
+              </div>
+            </li>
+          }
+        </ul>
+        <p class="small mono courses-label">more courses</p>
+        <ul class="courses">
+          @for (c of courses; track c.name) {
+            <li>
+              <b>{{ c.name }}</b>
+              <span class="mono">{{ c.by }}</span>
+              @if (c.url) { <a [href]="c.url" target="_blank" rel="noopener">View ↗</a> }
+            </li>
+          }
+        </ul>
+      </div></section>
+
+      <p class="hint mono" aria-hidden="true"><span class="mouse"></span>keep scrolling</p>
+      <nav class="dots" aria-label="Chapters">
+        @for (c of chapters; track c; let i = $index) {
+          <button type="button" [attr.aria-label]="c" [title]="c" [attr.aria-current]="chapter() === i" (click)="flight.go(i)"><span></span></button>
+        }
+      </nav>
+    </div>
+  </div>
+
+  <section class="contact" id="contact">
+    <div class="wrap row">
+      <div class="col">
+        <p class="tag">// 12. contact</p>
+        <h2 class="big small head">Have an Idea?<br /><em>Let's Build Something.</em></h2>
+        <p class="mut">Send a message here, or reach me directly.</p>
+        <div class="social">
+          <a [href]="profile.github" target="_blank" rel="noopener" aria-label="GitHub"><app-icon name="github" /></a>
+          <a [href]="profile.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><app-icon name="linkedin" /></a>
+          <a [href]="profile.whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><app-icon name="whatsapp" /></a>
+        </div>
+        <p><a [href]="'mailto:' + profile.email">{{ profile.email }}</a></p>
+        <p><a [href]="profile.whatsapp" target="_blank" rel="noopener">{{ profile.phone }} (WhatsApp) ↗</a></p>
+        <p><a [href]="profile.hackerrank" target="_blank" rel="noopener">HackerRank ↗</a></p>
+      </div>
+      <app-contact-form class="col" />
+    </div>
+    <footer class="wrap mono"><span>© 2026 Dhoom Kumar · Built with Angular</span><button type="button" (click)="go('home')">Back to top ↑</button></footer>
+  </section>
+</main>
+
+<dialog #talkBox class="modal" aria-labelledby="talk-title" (click)="backdrop($event)">
+  <div class="sheet">
+    <button type="button" class="close" (click)="talkBox.close()" aria-label="Close">✕</button>
+    <p class="tag">// say_hello</p>
+    <h2 class="title" id="talk-title">Start a <em>conversation.</em></h2>
+    <app-contact-form />
+    <p class="alt">Or email <a [href]="'mailto:' + profile.email">{{ profile.email }}</a></p>
+  </div>
+</dialog>
+
+<dialog #certBox class="modal wide-modal" aria-label="Certificate" (click)="backdrop($event)">
+  <div class="sheet">
+    <button type="button" class="close" (click)="certBox.close()" aria-label="Close">✕</button>
+    @if (viewing(); as c) { <img [src]="c.image" [alt]="c.name + ' certificate'" /> }
+  </div>
+</dialog>
+<div class="ring" aria-hidden="true"></div>

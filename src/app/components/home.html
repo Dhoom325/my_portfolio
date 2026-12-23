@@ -1,0 +1,72 @@
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="pills">
+        <p class="pill mono"><i></i> Web Development Intern at Native Creativ</p>
+        <p class="pill mono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Bengaluru, India</p>
+      </div>
+      <h1 class="big name">DHOOM<br /><span>KUMAR</span></h1>
+      <p class="lead">Building Digital Experiences Through Code.</p>
+      <p class="mut">I am a Computer Science student and full-stack developer in Bengaluru. I build websites and web applications, from the interface to the database.</p>
+      <div class="actions">
+        <button type="button" class="btn" (click)="go.emit('work')">View my work →</button>
+        <a class="btn ghost" [href]="profile.resume" download="Dhoom_Kumar_Resume.pdf">Download resume ↓</a>
+        <a class="mono" [href]="profile.github" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="mono" [href]="profile.linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+    <figure class="hero-photo glow">
+      <div class="hero-frame">
+        <img [src]="profile.photo" alt="Dhoom Kumar" width="900" height="1151" />
+      </div>
+      <div class="float a"><small class="mono">studying</small>B.Tech CSE, Alliance University</div>
+    </figure>
+  </div>
+  <button type="button" class="gesture mono" (click)="go.emit('next')"><span class="mouse" aria-hidden="true"></span>scroll</button>
+</section>
+
+<div class="wrap facts" appReveal>
+  @for (f of facts; track f.label) { <div><b>{{ f.value }}</b><span>{{ f.label }}</span></div> }
+</div>
+
+<div class="ticker" id="ticker" aria-label="Main technologies">
+  <ul>@for (t of ticker; track t) { <li class="chip">{{ t }}</li> }</ul>
+  <ul aria-hidden="true">@for (t of ticker; track t) { <li class="chip">{{ t }}</li> }</ul>
+</div>
+
+<section class="wrap block" appReveal>
+  <p class="tag">// what_i_do</p>
+  <h2 class="title">From idea to <em>deployed website.</em></h2>
+  <div class="three">
+    @for (s of services; track s.title; let i = $index) {
+      <article class="card pad glow"><span class="mono">0{{ i + 1 }}</span><h3>{{ s.title }}</h3><p class="mut">{{ s.text }}</p><ul>@for (t of s.tags; track t) { <li class="chip">{{ t }}</li> }</ul></article>
+    }
+  </div>
+</section>
+
+<section class="wrap block" appReveal>
+  <p class="tag">// selected_work</p>
+  <h2 class="title">Featured <em>projects.</em></h2>
+  <div class="three">
+    @for (p of featured; track p.id) {
+      <button type="button" class="card feature glow" (click)="go.emit(p.id)">
+        <img [src]="p.image" [alt]="p.name + ' screenshot'" loading="lazy" />
+        <em class="mono">{{ p.kind === 'client_work' ? 'client work' : 'personal' }}</em><b>{{ p.name }}</b><small class="mono">{{ p.short }} →</small>
+      </button>
+    }
+  </div>
+</section>
+
+<section class="wrap block" appReveal>
+  <p class="tag">// right_now</p>
+  <h2 class="title">What I am <em>up to.</em></h2>
+  <div class="two-up">
+    <article class="card pad glow"><span class="mono">working</span><h3>Intern at Native Creativ</h3><p class="mut">Since November 2026, hybrid. Frontend and backend work.</p></article>
+    <article class="card pad glow"><span class="mono">learning</span><h3>Cloud and core computer science</h3><p class="mut">Cloud computing, data structures and algorithms.</p></article>
+  </div>
+</section>
+
+<div class="wrap cta card glow" appReveal>
+  <h2 class="title">Have an Idea? <em>Let's Build Something.</em></h2>
+  <button type="button" class="btn" (click)="go.emit('contact')">Start a conversation</button>
+</div>
